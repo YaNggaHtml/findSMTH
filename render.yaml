@@ -1,8 +1,5 @@
-# Deploy on Render.com (free tier)
-# 1. Push repo to GitHub
-# 2. Render → New → Blueprint → connect repo
-# 3. Set JWT_SECRET and PUBLIC_BASE_URL in dashboard
-# 4. Optional: GEMINI_API_KEY for server-side AI
+# Deploy on Render.com (free tier — no persistent disk; data resets on redeploy)
+# After deploy set PUBLIC_BASE_URL in dashboard to your Render URL
 
 services:
   - type: web
@@ -20,10 +17,6 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: DATABASE_PATH
-        value: /data/findsmth.db
+        value: ./data/findsmth.db
       - key: UPLOAD_DIR
-        value: /data/uploads
-    disk:
-      name: findsmth-data
-      mountPath: /data
-      sizeGB: 1
+        value: ./data/uploads
